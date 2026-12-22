@@ -7,11 +7,10 @@
     <meta name="description" content="Tanvir Singh, Senior Software Developer." />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <!-- Runs before paint: saved choice first, otherwise the system setting -->
+    <!-- Runs before paint: saved choice first, otherwise light -->
     <script>
       try {
-        var t = localStorage.getItem("theme");
-        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        var t = localStorage.getItem("theme") || "light";
         document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
