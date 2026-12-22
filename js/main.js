@@ -14,6 +14,9 @@
       const distance = rect.height - vh;
       const p = distance > 0 ? -rect.top / distance : 0;
       el.style.setProperty("--p", Math.min(1, Math.max(0, p)).toFixed(4));
+      // Scenes overlap, so one that hasn't started yet must let clicks
+      // through to the links on the page underneath it.
+      el.classList.toggle("waiting", distance > 0 && p <= 0);
     }
   };
   const onScroll = () => {

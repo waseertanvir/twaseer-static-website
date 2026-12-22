@@ -145,6 +145,11 @@ body {
   overflow: hidden;
 }
 
+/* Still see-through and sitting on top of the previous page (set by main.js) */
+.scene.waiting {
+  pointer-events: none;
+}
+
 /* ---------- Page 1: Hello ---------- */
 
 .scene-hello {
@@ -292,6 +297,7 @@ body {
     scale(calc(1.12 - var(--a) * 0.12));
   transform-origin: bottom center;
   opacity: var(--a);
+  pointer-events: none; /* the photo can overlap the social links */
   will-change: transform, opacity;
 }
 
