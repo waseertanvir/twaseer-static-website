@@ -83,11 +83,12 @@ svg {
   color-scheme: dark;
 }
 
-/* Everything sized in rem grows with this, so the whole page opens at
-   150% on desktop. Phones and short screens keep the normal size. */
+/* Everything sized in rem grows with this. The page opens at 150% from
+   1440x900 up and eases back towards 100% on smaller windows, so each
+   page still fits. Phones and short screens keep the normal size. */
 @media (min-width: 769px) and (min-height: 701px) {
   html {
-    font-size: 150%;
+    font-size: clamp(100%, min(1.667vw, 2.667svh), 150%);
   }
 }
 
@@ -767,6 +768,11 @@ body {
   .projects {
     padding-top: 12svh;
   }
+}
+
+/* Phones and upright tablets: the portrait fills the width, so the role
+   sits above it instead of beside it */
+@media (max-width: 768px), (max-aspect-ratio: 1/1) {
   .role {
     top: 18%;
     right: auto;
@@ -781,8 +787,6 @@ body {
     animation: none;
   }
   .hello-wrap,
-  .portrait,
-  .big-word,
   .role,
   .name,
   .projects-title,
@@ -793,6 +797,13 @@ body {
   .contact {
     transform: none;
     filter: none;
+  }
+  /* These two are centred with transform, so keep that part */
+  .portrait {
+    transform: translateX(-50%);
+  }
+  .big-word {
+    transform: translateX(calc(50vw - 50%));
   }
 }
 
