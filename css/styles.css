@@ -83,6 +83,14 @@ svg {
   color-scheme: dark;
 }
 
+/* Everything sized in rem grows with this, so the whole page opens at
+   150% on desktop. Phones and short screens keep the normal size. */
+@media (min-width: 769px) and (min-height: 701px) {
+  html {
+    font-size: 150%;
+  }
+}
+
 html,
 body {
   margin: 0;
@@ -197,8 +205,8 @@ body {
 .scroll-arrow {
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 48' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 1v45M1.5 40.5 7 46l5.5-5.5'/%3E%3C/svg%3E");
   position: relative;
-  width: 14px;
-  height: 48px;
+  width: 0.875rem;
+  height: 3rem;
 }
 
 .scroll-arrow::before,
