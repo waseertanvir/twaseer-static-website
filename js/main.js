@@ -44,7 +44,7 @@
   ];
   const TYPE_MS = 120;
   const DELETE_MS = 60;
-  const HOLD_MS = 1600;
+  const HOLD_MS = 3500;
   const GAP_MS = 300;
 
   // Split into visible characters so scripts like Gurmukhi and Devanagari
