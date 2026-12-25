@@ -85,6 +85,25 @@
     setTimeout(tick, TYPE_MS);
   }
 
+  // ---------- Portrait torch (dark mode) ----------
+  // The portrait ignores the pointer so the social links stay clickable,
+  // which is why this listens on the whole page and measures.
+  const portrait = document.querySelector(".portrait");
+  if (portrait && window.matchMedia("(hover: hover)").matches) {
+    const aim = (e) => {
+      const box = portrait.getBoundingClientRect();
+      const x = (e.clientX - box.left) / box.width;
+      const y = (e.clientY - box.top) / box.height;
+      const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+      portrait.classList.toggle("lit", inside);
+      if (!inside) return;
+      portrait.style.setProperty("--x", `${x * 100}%`);
+      portrait.style.setProperty("--y", `${y * 100}%`);
+    };
+    window.addEventListener("pointermove", aim, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => portrait.classList.remove("lit"));
+  }
+
   // ---------- Theme toggle ----------
   const root = document.documentElement;
   const toggle = document.querySelector(".theme-toggle");

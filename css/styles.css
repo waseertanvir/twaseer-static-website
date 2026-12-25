@@ -64,10 +64,7 @@ svg {
 :root {
   --ink: #1d1d1f;
   --paper: #fbfbfd;
-  /* "Developer" sits faint behind the photo in light mode, white in front in dark */
-  --big-word: #e8e8ed;
-  --big-z: 0;
-  --lamp: 0; /* the lamp behind the portrait only switches on in dark mode */
+  --big-word: #e8e8ed; /* "Developer", faint behind the portrait */
   --font: "Instrument Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Noto Sans", sans-serif;
   --font-display: "Newsreader Variable", Georgia, "Noto Serif", serif;
@@ -77,9 +74,7 @@ svg {
 [data-theme="dark"] {
   --ink: #f5f5f7;
   --paper: #000;
-  --lamp: 1;
-  --big-word: #fff;
-  --big-z: 2;
+  --big-word: #1c1c1f;
   color-scheme: dark;
 }
 
@@ -266,27 +261,6 @@ body {
   opacity: var(--bg);
 }
 
-/* Soft lamp glow behind the portrait (dark mode) */
-.lamp {
-  position: absolute;
-  left: 50%;
-  bottom: 12svh;
-  width: min(110svh, 130vw);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgb(255 244 228 / 0.42) 0%,
-    rgb(255 240 220 / 0.16) 32%,
-    rgb(255 236 214 / 0.05) 52%,
-    transparent 70%
-  );
-  opacity: calc(var(--lamp) * var(--a));
-  transition: opacity 0.9s ease;
-  pointer-events: none;
-}
-
 .portrait {
   position: absolute;
   z-index: 1;
@@ -305,13 +279,30 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  transition: filter 0.9s ease;
 }
 
-/* Rim light: the lamp catches the edges of the silhouette */
+/* Dark mode: the portrait is drawn with the characters of js/main.js.
+   The pointer works like a torch that shows the real photo (--x, --y and
+   the .lit class are set by main.js). */
+@property --torch {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+[data-theme="dark"] .portrait {
+  --torch: 0px;
+  background: url("../images/me-code.webp") center / 100% 100% no-repeat;
+  transition: --torch 0.5s ease;
+}
+
+[data-theme="dark"] .portrait.lit {
+  --torch: 17svh;
+}
+
 [data-theme="dark"] .portrait img {
-  filter: brightness(1.08) drop-shadow(-12px -4px 30px rgb(255 240 222 / 0.2))
-    drop-shadow(12px -4px 30px rgb(255 240 222 / 0.2));
+  -webkit-mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #000 calc(var(--torch) * 0.55), transparent var(--torch));
+  mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #000 calc(var(--torch) * 0.55), transparent var(--torch));
 }
 
 .big-word {
@@ -324,7 +315,7 @@ body {
   letter-spacing: -0.035em;
   line-height: 1;
   color: var(--big-word);
-  z-index: var(--big-z);
+  z-index: 0;
   white-space: nowrap;
   transform: translateX(calc(40vw - var(--p) * 80vw));
   opacity: var(--a);
